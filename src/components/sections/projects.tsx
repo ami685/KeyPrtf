@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useState } from "react";
 import {
   ResponsiveDialog,
@@ -14,6 +13,7 @@ import { motion } from "motion/react";
 
 import projects, { Project } from "@/data/projects";
 import { SectionHeader } from "./section-header";
+
 import SectionWrapper from "../ui/section-wrapper";
 import ScrollingPreview from "../scrolling-preview";
 
@@ -30,6 +30,28 @@ const ProjectsSection = () => {
   );
 };
 
+const demoLabel = (url: string) => {
+  if (url.includes("genially.com") || url.includes("vercel.app")) return "Jouable";
+  if (url.includes("drive.google.com")) return "Vidéo";
+  return "Démo";
+};
+
+// Monté seulement quand la fenêtre est ouverte : la page reste légère.
+const DemoPlayer = ({ src, title }: { src: string; title: string }) => (
+  <div className="mb-10">
+    <h5 className="font-bold mb-3">Démonstration</h5>
+    <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-black">
+      <iframe
+        src={src}
+        title={`Démonstration : ${title}`}
+        allow="autoplay; fullscreen; picture-in-picture"
+        allowFullScreen
+        className="h-full w-full border-0"
+      />
+    </div>
+  </div>
+);
+
 const ProjectCard = ({ project }: { project: Project }) => {
   const [isHovered, setIsHovered] = useState(false);
 
@@ -45,6 +67,13 @@ const ProjectCard = ({ project }: { project: Project }) => {
             onFocus={() => setIsHovered(true)}
             onBlur={() => setIsHovered(false)}
           >
+            {project.live && (
+              <span className="absolute top-3 right-3 z-20 rounded-lg bg-primary px-2.5 py-1 text-xs font-semibold text-primary-foreground">
+                {demoLabel(project.live)}
+              </span>
+            )}
+            {/* `src` can be any aspect ratio (tall pages pan, normal ones fit);
+                the wallpaper is an optional /assets/backgrounds/<id>.jpg. */}
             <ScrollingPreview
               src={project.src}
               alt={project.title}
@@ -64,6 +93,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
         </ResponsiveDialogTrigger>
 
         <ResponsiveDialogContent className="md:max-w-4xl md:h-[85vh] md:!flex md:flex-col md:overflow-hidden md:p-0 md:gap-0">
+          {/* Sticky header */}
           <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-8 py-5">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
@@ -75,7 +105,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 </span>
               </div>
               <div className="shrink-0 flex items-center gap-4">
-                {project.github && (
+                {project.github && project.github !== "#" && (
                   <Link
                     href={project.github}
                     target="_blank"
@@ -84,38 +114,48 @@ const ProjectCard = ({ project }: { project: Project }) => {
                     Code source
                   </Link>
                 )}
-                {project.live && (
-                  <Link href={project.live} target="_blank">
-                    <button className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors">
+                {project.live && project.live !== "#" && (
+                  <Link
+                    href={project.live}
+                    target="_blank"
+                    className="group flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-4 py-1.5 rounded-full hover:bg-primary/80 transition-colors"
+                  >
                       Ouvrir
                       <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </button>
                   </Link>
                 )}
               </div>
             </div>
           </div>
 
+          {/* Scrollable content */}
           <ScrollArea className="flex-1" type="always" data-lenis-prevent>
             <div className="px-8 py-8">
-              {project.skills.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.1 }}
-                  className="flex flex-col md:flex-row gap-6 md:gap-10 mb-10"
-                >
+              {project.live && project.live !== "#" && (
+                <DemoPlayer src={project.live} title={project.title} />
+              )}
+
+              {/* Compétences */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.1 }}
+                className="flex flex-col md:flex-row gap-6 md:gap-10 mb-10"
+              >
+                {project.skills.length > 0 && (
                   <div className="flex flex-col items-center md:items-start gap-2">
                     <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
                       Compétences
                     </span>
                     <FloatingDock items={project.skills} />
                   </div>
-                </motion.div>
-              )}
+                )}
+              </motion.div>
 
+              {/* Divider */}
               <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent mb-10" />
 
+              {/* Project content */}
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -125,6 +165,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
               </motion.div>
             </div>
           </ScrollArea>
+
         </ResponsiveDialogContent>
       </ResponsiveDialog>
     </div>
