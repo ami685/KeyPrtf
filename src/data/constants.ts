@@ -367,7 +367,7 @@ export const EXPERIENCE: Experience[] = [
     id: 1,
     periods: [{ start: "2024", end: "Aujourd’hui" }],
     title: "Concepteur pédagogique (stagiaire)",
-    company: "À FAIRE — nom de l’entreprise à confirmer",
+    company: "Stage en conception pédagogique",
     description: [
       "Conception de modules e-learning interactifs.",
       "Rédaction de scénarios pédagogiques.",

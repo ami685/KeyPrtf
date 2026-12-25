@@ -18,8 +18,9 @@ const config = {
   phone: "+212 633-321260",
   location: "Maroc",
   languages: ["Français", "Arabe", "Anglais"],
-  // À FAIRE — remplacer par l'URL publique du portfolio.
-  site: "http://localhost:3000",
+  site: process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";

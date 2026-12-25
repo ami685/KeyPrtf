@@ -66,7 +66,8 @@ const HeroSection = () => {
             </div>
 
             <div className="mt-8 flex flex-col gap-3 w-fit">
-<Link href="https://resume-dc8dc5.tiiny.site/" target="_blank" rel="noopener noreferrer" className="flex-1">                <Box animate={!isLoading} delay={2}>
+<Link href="https://resume-dc8dc5.tiiny.site/" target="_blank" rel="noopener noreferrer" className="flex-1">
+                <Box animate={!isLoading} delay={2}>
                   <Button className="flex items-center gap-2 w-full">
                     <File size={24} />
                     <span>Télécharger mon CV</span>
