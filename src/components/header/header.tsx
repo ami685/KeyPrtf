@@ -15,11 +15,9 @@ import { GameTrigger } from "../game/game-trigger";
 
 interface HeaderProps {
   loader?: boolean;
-  // server-rendered slot; client header can't fetch it itself without a mount-time shift
-  githubStars?: React.ReactNode;
 }
 
-const Header = ({ loader, githubStars }: HeaderProps) => {
+const Header = ({ loader }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
   const isHome = usePathname() === "/";
   return (
@@ -65,11 +63,10 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
             <OnlineUsers />
           </div>
         )}
-        {githubStars}
         <Button
           variant={"ghost"}
           onClick={() => setIsActive(!isActive)}
-          aria-label={isActive ? "Close menu" : "Open menu"}
+          aria-label={isActive ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={isActive}
           className={cn(
             styles.el,
@@ -84,7 +81,7 @@ const Header = ({ loader, githubStars }: HeaderProps) => {
               Menu
             </motion.p>
             <motion.p variants={opacity} animate={isActive ? "open" : "closed"}>
-              Close
+              Fermer
             </motion.p>
           </div>
           <div

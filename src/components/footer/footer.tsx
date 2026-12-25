@@ -2,7 +2,6 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import { footer } from "./config";
 import { Button } from "../ui/button";
-import SocialMediaButtons from "../social/social-media-icons";
 import { config } from "@/data/config";
 
 function CopyrightYear() {
@@ -18,9 +17,8 @@ function Footer() {
         <Suspense fallback={null}>
           <CopyrightYear />
         </Suspense>{" "}
-        {config.author}. All rights reserved.
+        {config.author}. Tous droits réservés.
       </p>
-      <SocialMediaButtons />
       <nav className="flex gap-4 sm:gap-6 z-10">
         {footer.map((link, index) => {
           const { title, href } = link;

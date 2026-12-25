@@ -12,8 +12,8 @@ export const EmailTemplate: React.FC<Readonly<EmailTemplateProps>> = ({
   message,
 }) => (
   <div>
-    <h1>from: {fullName}!</h1>
-    <div className="text-red-500">{email} sent you a message</div>
+    <h1>De : {fullName}</h1>
+    <div className="text-red-500">{email} vous a envoyé un message</div>
     <blockquote>{message}</blockquote>
   </div>
 );

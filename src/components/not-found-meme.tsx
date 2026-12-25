@@ -8,23 +8,23 @@ import { usePerfProfile } from "@/hooks/use-perf-profile";
 const memes = [
   {
     name: "confused-travolta",
-    alt: "John Travolta looking around an empty room, confused about where everyone went.",
-    caption: "Even he can't find this page.",
+    alt: "John Travolta regarde une pièce vide avec confusion.",
+    caption: "Même lui ne trouve pas cette page.",
   },
   {
     name: "homer-disappearing",
-    alt: "Homer Simpson slowly disappearing into a hedge.",
-    caption: "Actual footage of this page disappearing.",
+    alt: "Homer Simpson disparaît lentement dans une haie.",
+    caption: "Image de cette page qui disparaît.",
   },
   {
     name: "confused-math",
-    alt: "A confused woman trying to make sense of floating math equations.",
-    caption: "Doing the math. Still getting 404.",
+    alt: "Une femme confuse essaie de comprendre des équations.",
+    caption: "On calcule. Résultat : 404.",
   },
   {
     name: "napoleon-waiting",
-    alt: "Napoleon Dynamite sitting on some steps, waiting impatiently.",
-    caption: "Waiting won't make this page exist.",
+    alt: "Napoleon Dynamite attend sur des marches.",
+    caption: "Attendre ne fera pas apparaître cette page.",
   },
 ] as const;
 
@@ -56,13 +56,13 @@ export default function NotFoundMeme() {
       </div>
       <figcaption className="flex min-h-14 items-center justify-between gap-3 px-4 py-2 text-left">
         <span className="text-sm text-muted-foreground">
-          {meme?.caption ?? "Looking for this page..."}
+          {meme?.caption ?? "Recherche de cette page..."}
         </span>
         {meme && allowAnimation && (
           <button
             type="button"
             onClick={() => setPaused((value) => !value)}
-            aria-label={playing ? "Pause GIF" : "Play GIF"}
+            aria-label={playing ? "Suspendre le GIF" : "Lire le GIF"}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             {playing

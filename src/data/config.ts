@@ -1,50 +1,28 @@
 const config = {
-  title: "Naresh Khatri | Full-Stack Developer",
+  title: "Amine Jabbour | Ingénieur pédagogique",
   description: {
-    long: "Naresh Khatri, a full stack web developer. Projects include StoreKit, unottr, Coding Ducks, Gumbalup, PeakPosts and Kanbi.",
-    short:
-      "Discover the portfolio of Naresh, a full-stack developer creating interactive web experiences and innovative projects.",
+    long: "Portfolio d'Amine Jabbour, ingénieur pédagogique spécialisé dans la conception e-learning.",
+    short: "Ingénieur pédagogique, conception e-learning.",
   },
   keywords: [
-    "Naresh",
-    "portfolio",
-    "full-stack developer",
-    "creative technologist",
-    "web development",
-    "3D animations",
-    "interactive websites",
-    "StoreKit",
-    "unottr",
-    "Coding Ducks",
-    "Gumbalup",
-    "PeakPosts",
-    "Kanbi",
-    "web design",
-    "GSAP",
-    "React",
-    "Next.js",
-    "Framer Motion",
+    "Amine Jabbour",
+    "ingénieur pédagogique",
+    "conception e-learning",
+    "e-learning",
+    "Moodle",
+    "Articulate Storyline",
   ],
-  author: "Naresh Khatri",
-  // hero line; reused as Person.description + llms.txt summary
-  tagline: "A Full Stack Web Developer",
-  email: "naresh.khatri2345@gmail.com",
-  site: "https://nareshkhatri.dev",
-
-  // for github stars button
-  githubUsername: "naresh-khatri",
-  githubRepo: "3d-portfolio",
+  author: "Amine Jabbour",
+  tagline: "Ingénieur pédagogique, conception e-learning",
+  email: "jabbouramine99@gmail.com",
+  phone: "+212 633-321260",
+  location: "Maroc",
+  languages: ["Français", "Arabe", "Anglais"],
+  // À FAIRE — remplacer par l'URL publique du portfolio.
+  site: "http://localhost:3000",
 
   get ogImg() {
     return this.site + "/assets/seo/og-image.png";
-  },
-  portfoliosHere: "https://portfolios.here/naresh-khatri",
-  social: {
-    twitter: "https://x.com/nothotchaddi",
-    linkedin: "https://www.linkedin.com/in/naresh-khatri/",
-    instagram: "https://www.instagram.com/hotchaddi",
-    facebook: "https://www.facebook.com/HotChaddi/",
-    github: "https://github.com/Naresh-Khatri",
   },
 };
 export { config };

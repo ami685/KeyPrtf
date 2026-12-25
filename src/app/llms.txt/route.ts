@@ -1,12 +1,13 @@
 import { config } from "@/data/config";
-import { EXPERIENCE } from "@/data/constants";
+import { EDUCATION, EXPERIENCE } from "@/data/constants";
 import projects from "@/data/projects";
-import { getBlogPosts } from "@/lib/mdx";
 
 export function GET() {
   const projectLines = projects.map((p) => {
-    const source = p.github ? ` (source: ${p.github})` : "";
-    return `- [${p.title}](${p.live}): ${p.category}${source}`;
+    const source = p.github ? ` (code source: ${p.github})` : "";
+    return p.live
+      ? `- [${p.title}](${p.live}): ${p.category}${source}`
+      : `- ${p.title}: ${p.category}${source}`;
   });
 
   const experience = EXPERIENCE.flatMap((e) => [
@@ -17,8 +18,8 @@ export function GET() {
     "",
   ]);
 
-  const posts = getBlogPosts().map(
-    (post) => `- [${post.metadata.title}](${config.site}/blogs/${post.slug})`
+  const education = EDUCATION.map(
+    (item) => `- ${item.degree}, ${item.institution}`
   );
 
   const body = [
@@ -28,27 +29,24 @@ export function GET() {
     "",
     `Site: ${config.site}`,
     "",
-    "## Projects",
+    "## Projets",
     "",
     ...projectLines,
     "",
-    "## Experience",
+    "## Formation",
+    "",
+    ...education,
+    "",
+    "## Expérience",
     "",
     ...experience,
-    "## Writing",
-    "",
-    `- [Blog](${config.site}/blogs)`,
-    ...posts,
-    `- [Resume](${config.site}/resume)`,
-    "",
     "## Contact",
     "",
-    `- Email: ${config.email.replace("@", "(at)")}`,
-    `- Contact form: ${config.site}/#contact`,
-    `- GitHub: ${config.social.github}`,
-    `- LinkedIn: ${config.social.linkedin}`,
-    `- X: ${config.social.twitter}`,
-    `- Instagram: ${config.social.instagram}`,
+    `- Email: ${config.email}`,
+    `- Téléphone: ${config.phone}`,
+    `- Localisation: ${config.location}`,
+    `- Langues: ${config.languages.join(", ")}`,
+    `- Formulaire de contact: ${config.site}/#contact`,
     "",
   ].join("\n");
 

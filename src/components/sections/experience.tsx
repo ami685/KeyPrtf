@@ -15,8 +15,8 @@ const ExperienceSection = () => {
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
-          title="Experience"
-          desc="My professional journey."
+          title="Expérience"
+          desc="Mon parcours professionnel."
           className="mb-12 md:mb-20 mt-0"
         />
 
@@ -78,7 +78,7 @@ const ExperienceCard = ({
                 <span className="absolute left-[3.5px] md:left-auto md:right-[3.5px] top-2 bottom-2 w-px bg-border" />
               )}
               {experience.periods.map((p, i) => {
-                const active = p.end === "Present";
+                const active = p.end === "Aujourd’hui";
                 return (
                   <li
                     key={i}

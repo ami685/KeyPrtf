@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePreloader } from "@/components/preloader";
@@ -16,10 +15,9 @@ const DISMISS_KEY = `portfolio:promo-dismissed:${href}`;
 const SHOW_AFTER_MS = 4_000; // counted from preloader exit
 
 export default function PromoToast() {
-  const pathname = usePathname();
   const { isLoading } = usePreloader();
   const [show, setShow] = React.useState(false);
-  const hidden = !href || !text || (pathname?.startsWith("/resume") ?? false);
+  const hidden = !href || !text;
 
   React.useEffect(() => {
     if (hidden || isLoading) return;
@@ -57,8 +55,6 @@ export default function PromoToast() {
         target="_blank"
         rel="noopener"
         onClick={dismiss}
-        data-umami-event="promo-click"
-        data-umami-event-url={href}
         className="group flex items-center gap-3 rounded-xl p-3 pr-9"
       >
         {icon && (
@@ -73,16 +69,14 @@ export default function PromoToast() {
           )}
           {text}{" "}
           <span className="inline-flex items-center whitespace-nowrap font-medium text-foreground underline-offset-2 group-hover:underline">
-            Try it
+            Découvrir
             <ArrowUpRight className="size-3" />
           </span>
         </span>
       </a>
       <button
         onClick={dismiss}
-        aria-label="Dismiss"
-        data-umami-event="promo-dismiss"
-        data-umami-event-url={href}
+        aria-label="Fermer"
         className="absolute right-2 top-2 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
       >
         <X className="size-4" />

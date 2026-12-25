@@ -8,14 +8,11 @@ import ElasticCursor from "@/components/ui/ElasticCursor";
 import RadialMenu from "@/components/radial-menu/index";
 import MotionNudge from "@/components/motion-nudge";
 import PromoToast from "@/components/promo-toast";
-import Analytics from "@/components/analytics";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 export default function AppOverlays() {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  // The résumé route disables the elastic cursor (keeps the particle bg).
-  const isResume = pathname?.startsWith("/resume") ?? false;
 
   const { particleCount, maxDpr, disableDecorative } = usePerfProfile();
 
@@ -30,11 +27,10 @@ export default function AppOverlays() {
       )}
       {isHome && <RemoteCursors />}
       {!disableDecorative && <EasterEggs />}
-      {!isResume && !disableDecorative && <ElasticCursor />}
+      {!disableDecorative && <ElasticCursor />}
       {isHome && <RadialMenu />}
       {isHome && <MotionNudge />}
       <PromoToast />
-      <Analytics />
     </>
   );
 }
