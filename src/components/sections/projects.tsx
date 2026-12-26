@@ -39,7 +39,7 @@ const demoLabel = (url: string) => {
 // Monté seulement quand la fenêtre est ouverte : la page reste légère.
 const DemoPlayer = ({ src, title }: { src: string; title: string }) => (
   <div className="mb-10">
-    <h5 className="font-bold mb-3">Démonstration</h5>
+    <h5 className="font-semibold mb-3">Démonstration</h5>
     <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-black">
       <iframe
         src={src}
@@ -81,7 +81,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
             />
             <div className="absolute w-full h-24 bottom-0 left-0 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-10">
               <div className="flex flex-col h-full items-start justify-end p-4">
-                <div className="text-lg text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
+                <div className="text-lg font-semibold text-left [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">
                   {project.title}
                 </div>
                 <div className="text-xs bg-primary text-primary-foreground rounded-lg w-fit px-2">
@@ -97,7 +97,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
           <div className="shrink-0 border-b border-border bg-background/80 backdrop-blur-sm px-8 py-5">
             <div className="flex items-center justify-between gap-4">
               <div className="flex items-center gap-4 min-w-0">
-                <h4 className="font-display text-xl md:text-2xl font-bold text-foreground tracking-tight truncate">
+                <h4 className="text-xl md:text-2xl font-semibold text-foreground tracking-tight truncate">
                   {project.title}
                 </h4>
                 <span className="shrink-0 text-[11px] uppercase tracking-widest text-muted-foreground border border-border rounded-full px-3 py-0.5">
@@ -135,22 +135,6 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 <DemoPlayer src={project.live} title={project.title} />
               )}
 
-              {/* Compétences */}
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.1 }}
-                className="flex flex-col md:flex-row gap-6 md:gap-10 mb-10"
-              >
-                {project.skills.length > 0 && (
-                  <div className="flex flex-col items-center md:items-start gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground font-medium">
-                      Compétences
-                    </span>
-                    <FloatingDock items={project.skills} />
-                  </div>
-                )}
-              </motion.div>
 
               {/* Divider */}
               <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent mb-10" />

@@ -17,7 +17,7 @@ const EMPTY = { name: "", email: "", subject: "", message: "" };
 const card = "border border-black/10 dark:border-white/10 bg-white/80 dark:bg-black/60 backdrop-blur-sm";
 const labelClass = "block text-xs font-semibold mb-1.5 uppercase tracking-widest text-muted-foreground";
 const inputClass =
-  "w-full px-4 py-3 rounded-xl text-sm outline-none border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-white/5 focus:border-blue-600 transition-colors";
+  "w-full px-4 py-3 rounded-xl text-base outline-none border border-black/10 dark:border-white/10 bg-gray-50 dark:bg-white/5 focus:border-blue-600 transition-colors";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState(EMPTY);
@@ -90,11 +90,11 @@ const ContactSection = () => {
                 <div>
                   <div className={labelClass}>{item.label}</div>
                   {item.href ? (
-                    <a href={item.href} className="text-sm font-medium hover:text-blue-500 transition-colors">
+                    <a href={item.href} className="text-base font-normal hover:text-blue-500 transition-colors">
                       {item.value}
                     </a>
                   ) : (
-                    <span className="text-sm font-medium">{item.value}</span>
+                    <span className="text-base font-normal">{item.value}</span>
                   )}
                 </div>
               </motion.div>
@@ -107,7 +107,7 @@ const ContactSection = () => {
               href="https://linkedin.com/in/amine-jabbour"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-[#0a66c2] hover:-translate-y-0.5 transition-transform"
+              className="flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-medium text-white bg-[#0a66c2] hover:-translate-y-0.5 transition-transform"
             >
               <SiLinkedin size={16} />
               LinkedIn
@@ -116,7 +116,7 @@ const ContactSection = () => {
               href="https://github.com/ami685"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-semibold text-white bg-[#24292f] dark:bg-white/10 hover:-translate-y-0.5 transition-transform"
+              className="flex items-center gap-2 px-5 py-3 rounded-2xl text-sm font-medium text-white bg-[#24292f] dark:bg-white/10 hover:-translate-y-0.5 transition-transform"
             >
               <SiGithub size={16} />
               GitHub
@@ -124,7 +124,7 @@ const ContactSection = () => {
           </div>
 
           <div className="p-5 rounded-2xl border border-dashed border-blue-600/20 bg-blue-600/5">
-            <p className="text-sm italic text-muted-foreground">
+            <p className="text-base leading-relaxed italic text-muted-foreground">
               « Non point enseigner la vertu ni la vérité, mais garantir le cœur du vice et l&apos;esprit de l&apos;erreur. »
             </p>
             <p className="text-xs mt-2 font-medium text-muted-foreground">— Jean-Jacques Rousseau</p>
@@ -143,16 +143,16 @@ const ContactSection = () => {
               <MessageSquare size={17} />
             </div>
             <div>
-              <p className="font-bold text-sm">Envoyer un message</p>
-              <p className="text-xs text-muted-foreground">Réponse garantie sous 24 h</p>
+              <p className="font-semibold text-base">Envoyer un message</p>
+              <p className="text-sm font-semibold text-muted-foreground">Réponse garantie sous 24 h</p>
             </div>
           </div>
 
           {sent ? (
             <div className="flex flex-col items-center justify-center py-14 gap-4 text-center">
               <CheckCircle size={40} className="text-green-500" />
-              <p className="font-bold text-lg">Message envoyé !</p>
-              <p className="text-sm text-muted-foreground">Je vous réponds dans les meilleurs délais.</p>
+              <p className="font-semibold text-lg">Message envoyé !</p>
+              <p className="text-base text-muted-foreground">Je vous réponds dans les meilleurs délais.</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
@@ -177,7 +177,7 @@ const ContactSection = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 disabled:cursor-not-allowed transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:bg-blue-300 disabled:cursor-not-allowed transition-colors"
               >
                 {loading ? (
                   "Envoi en cours…"

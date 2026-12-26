@@ -23,12 +23,12 @@ const EducationSection = () => {
               className="border-border bg-card text-card-foreground shadow-sm"
             >
               <CardHeader>
-                <CardTitle className="text-xl font-bold tracking-tight">
+                <CardTitle className="text-xl font-semibold tracking-tight">
                   {education.degree}
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-base text-muted-foreground">
+                <p className="text-base font-semibold text-muted-foreground">
                   {education.institution}
                 </p>
               </CardContent>

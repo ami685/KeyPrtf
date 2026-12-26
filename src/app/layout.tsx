@@ -1,22 +1,21 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Unbounded } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 import "./globals.css";
 import { config } from "@/data/config";
 
 import SiteFrame from "@/components/site-frame";
 import { Providers } from "@/components/providers";
 
-/* Body/base font — Space Grotesk, bound to --font-sans (applied as `font-sans`
- * on <html>). Everything that isn't a heading inherits this. */
-const spaceGroteskSans = Space_Grotesk({
-  subsets: ["latin"],
+/* Body/base font — Inter, bound to --font-sans. */
+const inter = Inter({
+  subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
 });
 
-/* Heading font — Unbounded, bound to --font-display and applied to h1–h6. */
-const unbounded = Unbounded({
-  subsets: ["latin"],
+/* Display font — Sora, bound to --font-display and applied to h1–h6. */
+const sora = Sora({
+  subsets: ["latin", "latin-ext"],
   variable: "--font-display",
   display: "swap",
 });
@@ -73,8 +72,8 @@ export default function RootLayout({
     <html
       lang="fr"
       className={[
-        spaceGroteskSans.variable,
-        unbounded.variable,
+        inter.variable,
+        sora.variable,
         "font-sans",
       ].join(" ")}
       suppressHydrationWarning

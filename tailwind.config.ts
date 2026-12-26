@@ -25,7 +25,7 @@ const config = {
       fontFamily: {
         sans: ["var(--font-sans)", "sans-serif"],
         display: ["var(--font-display)", "sans-serif"],
-        // `font-mono` renders Space Grotesk (same as body) — Space Mono dropped.
+        // Keep the existing mono utility aligned with the Inter body font.
         mono: ["var(--font-sans)", "sans-serif"],
       },
       colors: {

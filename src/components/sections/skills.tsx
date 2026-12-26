@@ -87,7 +87,7 @@ const SkillsSection = () => {
               </span>
               <div>
                 <h3 className="text-lg font-semibold">{group.title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">
+                <p className="mt-1 text-base leading-relaxed text-muted-foreground">
                   {group.description}
                 </p>
               </div>

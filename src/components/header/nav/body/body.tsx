@@ -69,7 +69,7 @@ export default function Body({
           >
             <motion.p
               className={cn(
-                "font-display rounded-lg",
+                "font-medium rounded-lg",
                 currentHref !== href ? "text-muted-foreground" : "underline"
               )}
               onClick={() => setIsActive(false)}
